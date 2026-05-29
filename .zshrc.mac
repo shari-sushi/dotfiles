@@ -1,0 +1,3 @@
+# Mac 固有の設定
+export PATH="/opt/homebrew/bin:$PATH"
+alias ls="ls -G"

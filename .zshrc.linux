@@ -1,0 +1,6 @@
+# Linux (Ubuntu/WSL) 固有の設定
+export PATH="/usr/local/bin:$PATH"
+alias ls="ls --color=auto"
+
+# WSL固有（必要に応じてコメントアウト）
+# export DISPLAY=:0
