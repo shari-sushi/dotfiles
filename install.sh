@@ -8,6 +8,18 @@ echo "Linking dotfiles from $DOTFILES_DIR ..."
 ln -sf "$DOTFILES_DIR/.zshrc" ~/.zshrc
 ln -sf "$DOTFILES_DIR/.zshrc.mac" ~/.zshrc.mac
 ln -sf "$DOTFILES_DIR/.zshrc.linux" ~/.zshrc.linux
+ln -sf "$DOTFILES_DIR/.gitconfig" ~/.gitconfig
+
+# VSCode settings.json をOS別パスにリンク
+case "$(uname -s)" in
+  Darwin) VSCODE_USER_DIR="$HOME/Library/Application Support/Code/User" ;;
+  *)      VSCODE_USER_DIR="$HOME/.config/Code/User" ;;
+esac
+if [ -d "$VSCODE_USER_DIR" ]; then
+  mkdir -p "$VSCODE_USER_DIR"
+  ln -sf "$DOTFILES_DIR/vscode-settings.json" "$VSCODE_USER_DIR/settings.json"
+  echo "Linked VSCode settings.json -> $VSCODE_USER_DIR"
+fi
 
 echo "Done! Run: source ~/.zshrc"
 
