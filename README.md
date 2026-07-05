@@ -47,22 +47,32 @@ VSCode の `settings.json` には zsh の `source` のようなインクルー�
 Windows での操作感に合わせたキーバインド（元々 Windows 中心／私物 PC が Windows のため）。
 `keybindings.json` として全デバイス共通で symlink 共有している。
 
-| 操作 | このリポジトリのキー | Windows 標準 |
+**対象 mac は JIS 配列キーボード。**
+
+### 設計方針
+
+矢印との組み合わせに使えるモディファイアは Cmd / Option / Ctrl の3つ。Mac の主役キーである
+**Cmd（＝Windows の Ctrl に相当する指の感覚）に「単語移動」** を割り当てるのが基本方針。
+`Ctrl+←/→` は使わないため、後述の Mission Control 無効化は **不要**。
+
+| 操作 | このリポジトリのキー | 備考 / Windows 標準 |
 | --- | --- | --- |
-| **戻る / 進む**（定義ジャンプ後など） | `Option+←/→` | `Alt+←/→` |
-| 単語単位の移動 | `Ctrl+←/→` | `Ctrl+←/→` |
-| 単語単位の選択 | `Ctrl+Shift+←/→` | `Ctrl+Shift+←/→` |
-| 単語単位の削除 | `Ctrl+Backspace` / `Ctrl+Delete` | 同左 |
-| 行頭・行末（Home/End 相当） | `Cmd+←/→`（mac 標準のまま） | `Home` / `End` |
-| 文書先頭・末尾（Ctrl+Home/End 相当） | `Cmd+↑/↓`（mac 標準のまま） | `Ctrl+Home` / `Ctrl+End` |
+| 単語単位の移動 | `Cmd+←/→` | Win の `Ctrl+←/→` に相当 |
+| 単語単位の選択 | `Cmd+Shift+←/→` | |
+| 単語単位の削除 | `Cmd+Backspace` / `Cmd+Delete` | Win の `Ctrl+Backspace/Delete` |
+| 行頭・行末（Home/End 相当） | `Option+←/→` | Win の `Home` / `End` |
+| 行頭・行末まで選択 | `Option+Shift+←/→` | Win の `Shift+Home/End` |
+| **戻る / 進む**（定義ジャンプ後など） | `Ctrl+-` / `Ctrl+Shift+-` | mac 標準のまま。Win は `Alt+←/→` |
+| 文書先頭・末尾 | `Cmd+↑/↓` | mac 標準のまま。Win は `Ctrl+Home/End` |
 
-> `Option+←/→` は mac 標準では単語移動だが、Windows に合わせて「戻る/進む」に再割当て
-> している。その代わり単語移動を `Ctrl+←/→`（Windows と同じ）へ移した。
+> `Cmd+←/→` は mac 標準では行頭・行末だが、単語移動に再割当てした。その代わり行頭・行末を
+> `Option+←/→` へ移動。`Ctrl` は矢印に割り当てず「戻る/進む」(`Ctrl+-`) に使う。
 
-### ⚠️ mac のみ必要な手動設定
+### ⚠️ Mission Control について（この方針では不要）
 
-単語移動の `Ctrl+←/→` は、そのままでは macOS の「操作スペース切替」に奪われ VSCode に届かない。
-以下で無効化する：
+上記は `Ctrl+←/→` を使わないため、macOS 側の設定変更は不要。
+（もし将来 `Ctrl+←/→` を単語移動などに使いたくなった場合は、macOS の「操作スペース切替」に
+奪われるため以下の無効化が必要になる）
 
 > システム設定 → キーボード → キーボードショートカット → **Mission Control**
 > → 「操作スペースを1つ左/右に移動」(`⌃←` / `⌃→`) のチェックを外す
