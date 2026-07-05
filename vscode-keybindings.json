@@ -1,0 +1,30 @@
+// VSCode keybindings — Windows 互換寄せ (mac/Windows 共通で共有)
+// 方針: Windows のキー操作に合わせる。詳細は README.md 参照。
+//
+// ⚠️ mac で単語移動 (Ctrl+←/→) を効かせるには macOS 側の設定変更が必須:
+//   システム設定 → キーボード → キーボードショートカット → Mission Control
+//   →「操作スペースを1つ左/右に移動」(⌃←/⌃→) のチェックを外す
+//   （外さないと Ctrl+←/→ が OS に奪われ VSCode に届かない）
+[
+  // ── 定義ジャンプ等の「戻る / 進む」= Windows の Alt+←/→ (mac の Option) ──
+  { "key": "alt+left",  "command": "workbench.action.navigateBack" },
+  { "key": "alt+right", "command": "workbench.action.navigateForward" },
+  // ↑で Option+←/→ の元のバインド (単語移動) は上書きされて消える
+
+  // ── 単語単位の移動 = Windows の Ctrl+←/→ ──
+  { "key": "ctrl+left",        "command": "cursorWordLeft",        "when": "textInputFocus" },
+  { "key": "ctrl+right",       "command": "cursorWordRight",       "when": "textInputFocus" },
+  { "key": "ctrl+shift+left",  "command": "cursorWordLeftSelect",  "when": "textInputFocus" },
+  { "key": "ctrl+shift+right", "command": "cursorWordRightSelect", "when": "textInputFocus" },
+
+  // ── 単語単位の削除 = Windows の Ctrl+Backspace / Ctrl+Delete ──
+  { "key": "ctrl+backspace", "command": "deleteWordLeft",  "when": "textInputFocus && !editorReadonly" },
+  { "key": "ctrl+delete",    "command": "deleteWordRight", "when": "textInputFocus && !editorReadonly" },
+
+  // 行頭/行末 (Home/End) は mac 標準の Cmd+←/→、
+  // 文書先頭/末尾 (Ctrl+Home/End) は Cmd+↑/↓ がそのまま担うため追加不要。
+
+  // ── 以下は元々の個人用バインド (退避ファイルから統合) ──
+  { "key": "shift+enter", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\r" }, "when": "terminalFocus" },
+  { "key": "cmd+h",       "command": "editor.action.startFindReplaceAction", "when": "editorFocus" }
+]

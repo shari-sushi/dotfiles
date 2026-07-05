@@ -15,6 +15,7 @@ VSCode / シェル環境のデバイス間共通化用 dotfiles。
 | `.zshrc` / `.zshrc.mac` / `.zshrc.linux` | `~/.zshrc` ほか |
 | `.gitconfig` | `~/.gitconfig` |
 | `vscode-settings.json` | OS別: mac=`~/Library/Application Support/Code/User/settings.json` / Linux・WSL=`~/.config/Code/User/settings.json` |
+| `vscode-keybindings.json` | 同ディレクトリの `keybindings.json`（Windows互換キーバインド） |
 
 VSCode 拡張機能はインストール時に対話で導入可（`vscode-extensions.txt`）。
 
@@ -40,3 +41,30 @@ VSCode の `settings.json` には zsh の `source` のようなインクルー�
 
 > settings.json は repo へ symlink されるため、VSCode UI 上での設定変更はそのまま
 > repo ファイルに反映される（= コミットすれば他デバイスに共有される）。
+
+## キーボードショートカット (vscode-keybindings.json)
+
+Windows での操作感に合わせたキーバインド（元々 Windows 中心／私物 PC が Windows のため）。
+`keybindings.json` として全デバイス共通で symlink 共有している。
+
+| 操作 | このリポジトリのキー | Windows 標準 |
+| --- | --- | --- |
+| **戻る / 進む**（定義ジャンプ後など） | `Option+←/→` | `Alt+←/→` |
+| 単語単位の移動 | `Ctrl+←/→` | `Ctrl+←/→` |
+| 単語単位の選択 | `Ctrl+Shift+←/→` | `Ctrl+Shift+←/→` |
+| 単語単位の削除 | `Ctrl+Backspace` / `Ctrl+Delete` | 同左 |
+| 行頭・行末（Home/End 相当） | `Cmd+←/→`（mac 標準のまま） | `Home` / `End` |
+| 文書先頭・末尾（Ctrl+Home/End 相当） | `Cmd+↑/↓`（mac 標準のまま） | `Ctrl+Home` / `Ctrl+End` |
+
+> `Option+←/→` は mac 標準では単語移動だが、Windows に合わせて「戻る/進む」に再割当て
+> している。その代わり単語移動を `Ctrl+←/→`（Windows と同じ）へ移した。
+
+### ⚠️ mac のみ必要な手動設定
+
+単語移動の `Ctrl+←/→` は、そのままでは macOS の「操作スペース切替」に奪われ VSCode に届かない。
+以下で無効化する：
+
+> システム設定 → キーボード → キーボードショートカット → **Mission Control**
+> → 「操作スペースを1つ左/右に移動」(`⌃←` / `⌃→`) のチェックを外す
+
+（Windows / WSL ではこの設定は不要。）

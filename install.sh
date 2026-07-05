@@ -18,7 +18,8 @@ esac
 if [ -d "$VSCODE_USER_DIR" ]; then
   mkdir -p "$VSCODE_USER_DIR"
   ln -sf "$DOTFILES_DIR/vscode-settings.json" "$VSCODE_USER_DIR/settings.json"
-  echo "Linked VSCode settings.json -> $VSCODE_USER_DIR"
+  ln -sf "$DOTFILES_DIR/vscode-keybindings.json" "$VSCODE_USER_DIR/keybindings.json"
+  echo "Linked VSCode settings.json / keybindings.json -> $VSCODE_USER_DIR"
 fi
 
 echo "Done! Run: source ~/.zshrc"
