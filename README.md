@@ -12,7 +12,7 @@ VSCode / シェル環境のデバイス間共通化用 dotfiles。
 
 | リンク元 (repo) | リンク先 |
 | --- | --- |
-| `.zshrc` / `.zshrc.mac` / `.zshrc.linux` | `~/.zshrc` ほか |
+| `.zshrc` / `.zshrc.mac` / `.zshrc.linux` / `.zshrc.peco` | `~/.zshrc` ほか |
 | `.gitconfig` | `~/.gitconfig` |
 | `vscode-settings.json` | OS別: mac=`~/Library/Application Support/Code/User/settings.json` / Linux・WSL=`~/.config/Code/User/settings.json` |
 | `vscode-keybindings.json` | 同ディレクトリの `keybindings.json`（Windows互換キーバインド） |
@@ -25,6 +25,19 @@ VSCode 拡張機能はインストール時に対話で導入可（`vscode-exten
 
 共通の `.zshrc` が OS を判定して `.zshrc.mac` / `.zshrc.linux` を `source` する分割方式。
 端末固有の設定は gitignore 対象の `~/.zshrc.local` に書く。
+
+### peco (.zshrc.peco)
+
+インクリメンタル検索ツール `peco` を使ったキーバインドを `.zshrc.peco` にまとめている。
+`.zshrc` の末尾から `source` しており、`peco` が入っていない環境では読み込んでも何もしない。
+
+| キー | 動作 |
+| --- | --- |
+| `Ctrl+R` | コマンド履歴を絞り込み、選んだものを入力欄に展開する（実行はしないので編集できる） |
+| `Ctrl+G` | git ブランチを最終コミット順に並べて絞り込み、選んだブランチへ `git switch` する |
+
+`peco` 本体は `install.sh` が Homebrew 経由で入れる。Homebrew の無い環境では
+[peco の Installation](https://github.com/peco/peco#installation) を参照して各自で入れる。
 
 ### VSCode (vscode-settings.json)
 

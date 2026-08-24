@@ -1,0 +1,38 @@
+# peco 連携設定
+# peco が入っていない環境では何もせず抜ける
+command -v peco >/dev/null 2>&1 || return
+
+# Ctrl+R: コマンド履歴を peco で絞り込んで入力欄に展開する
+# 実行はせず入力欄に入れるだけなので、選んだあとに編集できる
+peco-history() {
+  local selected
+  selected="$(fc -rl -n 1 2>/dev/null | awk '!seen[$0]++' | peco --query "$LBUFFER" --prompt 'history>')"
+  if [[ -n "$selected" ]]; then
+    BUFFER="$selected"
+    CURSOR=$#BUFFER
+  fi
+  zle reset-prompt
+}
+zle -N peco-history
+bindkey '^R' peco-history
+
+# Ctrl+G: git のブランチを peco で選んで switch する
+# origin/foo を選んだ場合は origin/ を落として追跡ブランチとして switch する
+peco-git-switch() {
+  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    zle -M 'git リポジトリの中ではありません'
+    return
+  fi
+  local selected
+  selected="$(git branch --all --sort=-committerdate --format='%(refname:short)' \
+    | grep -v '^origin/HEAD' \
+    | peco --prompt 'branch>')"
+  if [[ -n "$selected" ]]; then
+    BUFFER="git switch ${selected#origin/}"
+    zle accept-line
+  else
+    zle reset-prompt
+  fi
+}
+zle -N peco-git-switch
+bindkey '^G' peco-git-switch
